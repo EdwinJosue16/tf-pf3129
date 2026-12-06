@@ -1,0 +1,53 @@
+% =====================================================================
+%  e. El código
+% =====================================================================
+\section{El código}
+\label{sec:codigo}
+
+\subsection{Estructura del repositorio}
+\label{sec:codigo-estructura}
+\pendiente{Actualizar el árbol con la estructura real del repositorio.}
+
+\begin{lstlisting}[language={},numbers=none,frame=none,backgroundcolor={},caption={Estructura del repositorio.},label={lst:estructura}]
+REPOSITORIO/
+|-- README.md          # presentación en GitHub
+|-- README.txt         # instrucciones mínimas de instalación (entregable)
+|-- src/               # código fuente del software
+|-- docs/              # (opcional) sitio para GitHub Pages
+`-- informe/           # este documento en LaTeX
+\end{lstlisting}
+
+\subsection{Descripción de los módulos}
+\label{sec:codigo-modulos}
+\pendiente{Describir brevemente cada archivo o módulo y su
+responsabilidad. Una tabla suele ser suficiente.}
+
+\begin{table}[H]
+  \centering
+  \caption{Módulos principales del software.}
+  \label{tab:modulos}
+  \begin{tabularx}{0.85\linewidth}{lX}
+    \toprule
+    \textbf{Archivo} & \textbf{Responsabilidad} \\
+    \midrule
+    \texttt{[archivo]} & [descripción] \\
+    \texttt{[archivo]} & [descripción] \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Fragmentos relevantes}
+\label{sec:codigo-fragmentos}
+\pendiente{Explicar las partes clave del código (por ejemplo, la
+representación de estados, la aplicación de operadores o la
+visualización), referenciando cada listado con \texttt{\textbackslash cref}.}
+
+% Para incluir un archivo completo o un rango de líneas del repositorio
+% (ruta relativa a \rutacodigo, definida en datos.tex):
+%   \codigo{archivo.py}{Descripción.}{lst:archivo}
+%   \codigo[firstline=10,lastline=40]{archivo.py}{Descripción.}{lst:archivo-parte}
+%   \codigo[language=JavaScript]{app.js}{Descripción.}{lst:app}
+\codigo{main.py}{Programa principal.}{lst:main}
+
+% El código completo puede ir en un apéndice si es extenso, o referirse
+% al repositorio: \url{\repourl}.

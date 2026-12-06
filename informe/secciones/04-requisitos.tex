@@ -1,0 +1,59 @@
+% =====================================================================
+%  d. Requisitos
+%  TF: "requisitos para poder ejecutar el software, tanto de plataforma,
+%       como bibliotecas utilizadas".
+% =====================================================================
+\section{Requisitos}
+\label{sec:requisitos}
+
+\subsection{Plataforma}
+\label{sec:req-plataforma}
+\begin{table}[H]
+  \centering
+  \caption{Requisitos de plataforma.}
+  \label{tab:plataforma}
+  \begin{tabularx}{0.85\linewidth}{lX}
+    \toprule
+    \textbf{Elemento} & \textbf{Requisito} \\
+    \midrule
+    Sistema operativo   & [Windows / macOS / Linux] \\
+    Lenguaje            & [Lenguaje y versión mínima] \\
+    Gestor de paquetes  & [pip, npm, etc.] \\
+    Navegador (si aplica) & [Navegador y versión] \\
+    Hardware            & [Requisitos mínimos, si aplica] \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Bibliotecas utilizadas}
+\label{sec:req-bibliotecas}
+\begin{table}[H]
+  \centering
+  \caption{Bibliotecas y dependencias.}
+  \label{tab:bibliotecas}
+  \begin{tabularx}{0.85\linewidth}{llX}
+    \toprule
+    \textbf{Biblioteca} & \textbf{Versión} & \textbf{Uso en el proyecto} \\
+    \midrule
+    {[nombre]} & {[x.y.z]} & [para qué se usa] \\
+    {[nombre]} & {[x.y.z]} & [para qué se usa] \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Obtención e instalación}
+\label{sec:req-instalacion}
+El código fuente está disponible en \url{\repourl}. Las instrucciones
+mínimas de instalación se encuentran en el archivo \texttt{README.txt}
+del repositorio; a continuación se resumen.
+
+\pendiente{Resumir los pasos (clonar, instalar dependencias, ejecutar) y,
+si hay despliegue, indicar la dirección: \url{\demourl}.}
+
+% Ejemplo de formato (ajustar al proyecto):
+\begin{lstlisting}[language=bash,numbers=none,caption={Instalación y ejecución.},label={lst:instalacion}]
+git clone https://github.com/USUARIO/REPOSITORIO.git
+cd REPOSITORIO
+# instalar dependencias
+# ejecutar el programa
+\end{lstlisting}

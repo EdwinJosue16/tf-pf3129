@@ -1,0 +1,46 @@
+% =====================================================================
+%  PF3129 Mecánica Cuántica para Computación — Trabajo Final
+%  Informe escrito
+%
+%  Compilación (desde esta carpeta):
+%     latexmk -pdf main.tex        % o simplemente: make
+%  En Overleaf: subir la carpeta completa; el compilador por defecto
+%  (pdfLaTeX) funciona sin opciones adicionales.
+% =====================================================================
+\documentclass[11pt,letterpaper,oneside]{article}
+
+\input{preambulo}
+\input{datos}
+
+\begin{document}
+
+\input{portada}
+
+\tableofcontents
+\clearpage
+
+% ---------------------------------------------------------------------
+%  Secciones exigidas por las instrucciones del Trabajo Final (TF)
+% ---------------------------------------------------------------------
+\input{secciones/01-introduccion}   % a. Introducción
+\input{secciones/02-problema}       % b. El problema
+\input{secciones/03-enfoque}        % c. El enfoque
+\input{secciones/04-requisitos}     % d. Requisitos
+\input{secciones/05-codigo}         % e. El código
+\input{secciones/06-pruebas}        % f. Prueba de ejecución (mín. 4 capturas)
+
+% ---------------------------------------------------------------------
+%  Sección opcional (no exigida, pero recomendable)
+% ---------------------------------------------------------------------
+\input{secciones/07-conclusiones}
+
+% ---------------------------------------------------------------------
+%  g. Bibliografía
+% ---------------------------------------------------------------------
+% \nocite{*} incluye todas las entradas de referencias.bib aunque no se
+% citen. Quitarlo cuando el texto ya cite las fuentes con \citet / \citep.
+\nocite{*}
+\bibliographystyle{apalike}
+\bibliography{referencias}
+
+\end{document}

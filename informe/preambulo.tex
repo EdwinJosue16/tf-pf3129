@@ -1,0 +1,119 @@
+% =====================================================================
+%  Preámbulo: paquetes, estilos y macros del informe
+% =====================================================================
+
+% --- Idioma y tipografía ---------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+% es-noshorthands evita que < y > se vuelvan comillas (choca con kets y código)
+\usepackage[spanish,es-tabla,es-nodecimaldot,es-noshorthands]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{csquotes}
+
+% --- Página ----------------------------------------------------------
+\usepackage[letterpaper,margin=2.5cm,headheight=14pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+
+% --- Matemática y física ---------------------------------------------
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{braket}                 % \ket{0}, \bra{\psi}, \braket{\phi|\psi}
+\usepackage{siunitx}
+\sisetup{output-decimal-marker={.}}
+
+% --- Figuras y tablas ------------------------------------------------
+\usepackage{graphicx}
+\graphicspath{{figuras/}}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{booktabs}
+\usepackage{tabularx}
+
+% --- Color, código y enlaces -----------------------------------------
+\usepackage[dvipsnames]{xcolor}
+\usepackage{listings}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage[spanish,noabbrev]{cleveref}
+
+% --- Encabezado y pie --------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\curso}
+\fancyhead[R]{\small\subtitulo}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% --- Estilo de listados de código ------------------------------------
+\definecolor{fondocodigo}{RGB}{248,248,248}
+\definecolor{comentario}{RGB}{0,128,0}
+\definecolor{cadena}{RGB}{163,21,21}
+\definecolor{palabra}{RGB}{0,0,180}
+\lstdefinestyle{informe}{
+  backgroundcolor=\color{fondocodigo},
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\color{palabra}\bfseries,
+  commentstyle=\color{comentario}\itshape,
+  stringstyle=\color{cadena},
+  numbers=left, numberstyle=\tiny\color{gray}, numbersep=8pt,
+  frame=single, rulecolor=\color{gray!40},
+  breaklines=true, breakatwhitespace=true,
+  showstringspaces=false, tabsize=4,
+  captionpos=b,
+  % Caracteres en español dentro del código y comentarios
+  literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+           {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+           {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {ü}{{\"u}}1 {¿}{{?`}}1 {¡}{{!`}}1
+}
+\lstset{style=informe, language=Python}   % cambiar el lenguaje por defecto si aplica
+\renewcommand{\lstlistingname}{Código}
+\renewcommand{\lstlistlistingname}{Índice de códigos}
+\crefname{lstlisting}{código}{códigos}
+\Crefname{lstlisting}{Código}{Códigos}
+
+% =====================================================================
+%  Macros propias
+% =====================================================================
+
+% Cajas de "Pendiente": guían qué va en cada sección mientras se redacta.
+\newif\ifmostrarpendientes
+\newcommand{\pendiente}[1]{%
+  \ifmostrarpendientes
+  \par\noindent
+  \fcolorbox{orange}{orange!8}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+      \small\textbf{Pendiente:} #1}}%
+  \par\medskip
+  \fi}
+
+% Captura de pantalla con marcador si el archivo aún no existe.
+%   \captura{archivo.png}{Pie de figura}{etiqueta}
+\newcommand{\captura}[3]{%
+  \begin{figure}[H]
+    \centering
+    \IfFileExists{figuras/capturas/#1}{%
+      \includegraphics[width=0.9\linewidth]{capturas/#1}%
+    }{%
+      \fbox{\parbox[c][5.5cm][c]{0.85\linewidth}{\centering\small
+        Captura pendiente\\[0.3em]\texttt{figuras/capturas/#1}}}%
+    }
+    \caption{#2}
+    \label{#3}
+  \end{figure}}
+
+% Listado de un archivo del repositorio con marcador si aún no existe.
+%   \codigo[opciones de listings]{ruta/relativa/a/src}{Pie}{etiqueta}
+\newcommand{\codigo}[4][]{%
+  \IfFileExists{\rutacodigo/#2}{%
+    \lstinputlisting[#1,caption={#3},label={#4}]{\rutacodigo/#2}%
+  }{%
+    \begin{center}
+      \fbox{\parbox{0.9\linewidth}{\centering\small
+        Archivo de código pendiente: \texttt{\rutacodigo/#2}}}
+    \end{center}%
+  }}
