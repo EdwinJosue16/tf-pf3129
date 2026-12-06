@@ -48,7 +48,7 @@ python -m pip install numpy
 Desde la carpeta `tf-pf3129` y con el entorno virtual activo:
 
 ```bash
-python src/quantum_crypto_story.py
+python src/main.py
 ```
 
 El programa ejecuta los tres actos seguidos y muestra un resumen al final. Los mensajes en pantalla están en inglés.
@@ -57,15 +57,37 @@ El programa ejecuta los tres actos seguidos y muestra un resumen al final. Los m
 
 | Opción | Qué hace |
 |---|---|
-| `--step` | Hace una pausa después de cada acto; se continúa con Enter. |
-| `--seed NÚMERO` | Usa los mismos números aleatorios en cada ejecución, para poder repetir los resultados. Los tiempos del primer acto siempre varían. |
-| `--help` | Muestra la ayuda. |
+| `--step` | Hace una pausa después de cada acto, hasta que se presione Enter. |
+| `--seed N` | Usa los mismos números aleatorios en cada ejecución. `N` es un número entero, por ejemplo, 42. |
+| `--help` | Muestra la ayuda del programa, en inglés. |
 
-Por ejemplo, para ver los actos uno por uno y con resultados repetibles:
+Las opciones se pueden combinar:
 
 ```bash
-python src/quantum_crypto_story.py --step --seed 42
+python src/main.py --step --seed 42
 ```
+
+#### `--step`
+
+**Propósito:** leer cada acto con calma, presentar el programa o tomar capturas de pantalla.
+
+**Limitaciones:**
+
+- Necesita una terminal en la que se pueda presionar Enter.
+- La pausa ocurre al final de cada acto, no durante este.
+- No cambia los resultados.
+
+#### `--seed N`
+
+**Propósito:** repetir una ejecución, ya sea para comparar resultados o para encontrar errores. Sin esta opción, cada ejecución es distinta.
+
+**Limitaciones:**
+
+- `N` debe ser un número entero mayor o igual a 0.
+- Los tiempos del primer acto, y los años que se estiman a partir de ellos, siempre cambian.
+- Los resultados pueden cambiar con otras versiones de Python o NumPy.
+- Solo fija los valores aleatorios. El mensaje, las claves RSA y la cantidad de fotones son siempre los mismos.
+- Si el algoritmo de Shor falla con una semilla, siempre fallará con ella; se debe usar otra.
 
 ### Resultado esperado
 
@@ -78,6 +100,34 @@ SUMMARY
   1. Today   : RSA protects the session key because factoring is classically hard.
   2. Quantum : Shor factors fast, so recorded RSA traffic can be decrypted.
   3. Answer  : BB84 shares keys with photons; eavesdropping shows up as errors.
+```
+
+## Pruebas unitarias
+
+Comprueban que el programa siga funcionando después de un cambio. No requieren instalar nada más:
+
+```bash
+python -m unittest
+```
+
+Si todo está bien, el resultado termina en `OK`.
+
+## Estructura del código
+
+```text
+src/
+├── main.py              # punto de entrada: ejecuta los tres actos en orden
+└── quantum_crypto/
+    ├── cli.py           # opciones y ayuda del programa
+    ├── config.py        # parámetros de la simulación
+    ├── console.py       # mensajes en pantalla
+    ├── symmetric.py     # cifrado del mensaje
+    ├── rsa.py           # claves y cifrado RSA
+    ├── factoring.py     # números primos y factorización clásica
+    ├── shor.py          # algoritmo de Shor
+    ├── bb84.py          # protocolo BB84
+    └── acts/            # los tres actos: protect, attack y defend
+tests/                   # pruebas unitarias
 ```
 
 ## Problemas comunes

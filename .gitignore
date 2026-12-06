@@ -3,3 +3,6 @@
 CLAUDE.md
 settings.json
 .vscode
+# Python
+__pycache__/
+.venv/

@@ -7,56 +7,50 @@
 \subsection{Estructura del repositorio}
 \label{sec:codigo-estructura}
 
-El proyecto se encuentra en \url{\repourl} y su estructura se muestra en el \cref{lst:estructura}. Todo el programa está en un único archivo: \texttt{quantum\_crypto\_story.py}.
+El proyecto se encuentra en \url{\repourl} y su estructura se muestra en el \cref{lst:estructura}.
 
 \begin{lstlisting}[language={},numbers=none,frame=none,backgroundcolor={},caption={Estructura del repositorio.},label={lst:estructura}]
 tf-pf3129/
-|-- README.md                     # instrucciones de instalación y ejecución
+|-- README.md              # instrucciones de instalación y ejecución
 |-- src/
-|   `-- quantum_crypto_story.py   # código del programa
-`-- informe/                      # este documento en LaTeX
-    |-- main.tex                  # archivo principal
-    |-- referencias.bib           # bibliografía
-    |-- secciones/                # una sección por archivo
-    `-- figuras/                  # capturas y diagramas
+|   |-- main.py            # programa principal
+|   `-- quantum_crypto/    # módulos de la simulación
+|       `-- acts/          # los tres actos
+|-- tests/                 # pruebas unitarias
+`-- informe/               # este documento en LaTeX
 \end{lstlisting}
 
 \subsection{Descripción de los módulos}
 \label{sec:codigo-modulos}
 
-Aunque el programa es un solo archivo, su código se divide en cinco módulos, los cuales se describen en la \cref{tab:modulos}.
+El programa se divide en módulos, de manera que cada uno tiene una única responsabilidad (\cref{tab:modulos}). El programa principal, \texttt{main.py}, es el punto de entrada y se encarga de ejecutar los actos en orden.
 
 \begin{table}[H]
   \centering
   \caption{Módulos del programa.}
   \label{tab:modulos}
   \small
-  \begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}X}
+  \begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}X}
     \toprule
-    \textbf{Módulo} & \textbf{Funciones y clases} & \textbf{Responsabilidad} \\
+    \textbf{Módulo} & \textbf{Responsabilidad} \\
     \midrule
-    Utilidades &
-    \texttt{banner}, \texttt{step}, \texttt{keystream\_encrypt}, \texttt{bits\_to\_bytes} &
-    Muestra los títulos en la consola, cifra y descifra el mensaje, y convierte en bytes los bits de la clave. \\
-    \addlinespace
-    RSA clásico &
-    \texttt{make\_rsa\_key}, \texttt{is\_prime}, \texttt{random\_prime}, \texttt{trial\_division} &
-    Genera las claves RSA y los números de prueba. También factoriza estos números, probando divisores uno por uno. \\
-    \addlinespace
-    Algoritmo de Shor &
-    \texttt{quantum\_period\_finding}, \texttt{shor\_factor} &
-    Simula la búsqueda del periodo y, a partir de este, obtiene los factores de $N$. \\
-    \addlinespace
-    Protocolo BB84 &
-    \texttt{Basis}, \texttt{Photon}, \texttt{bb84} &
-    Representa los fotones y sus bases. Simula el intercambio de la clave, con Eve o sin ella. \\
-    \addlinespace
-    Los tres actos &
-    \texttt{act1}, \texttt{act2}, \texttt{act3}, \texttt{main} &
-    Ejecuta en orden los actos: proteger, atacar y defender. Además, lee las opciones con las que se inicia el programa. \\
+    \texttt{main.py} & Inicia el programa y ejecuta los tres actos. \\
+    \texttt{cli.py} & Lee las opciones del programa y muestra la ayuda. \\
+    \texttt{config.py} & Contiene los parámetros de la simulación, como el mensaje y la cantidad de fotones. \\
+    \texttt{console.py} & Muestra los mensajes en la consola. \\
+    \texttt{symmetric.py} & Cifra y descifra el mensaje con la clave de sesión. \\
+    \texttt{rsa.py} & Genera las claves RSA, y cifra y descifra con ellas. \\
+    \texttt{factoring.py} & Genera números primos y mide cuánto tarda la factorización clásica. \\
+    \texttt{shor.py} & Simula el algoritmo de Shor para obtener los factores de $N$. \\
+    \texttt{bb84.py} & Simula los fotones y el intercambio de la clave, con Eve o sin ella. \\
+    \texttt{acts/protect.py} & Primer acto: proteger el mensaje con RSA. \\
+    \texttt{acts/attack.py} & Segundo acto: atacar RSA con el algoritmo de Shor. \\
+    \texttt{acts/defend.py} & Tercer acto: defender la comunicación con BB84. \\
     \bottomrule
   \end{tabularx}
 \end{table}
+
+Además, la carpeta \texttt{tests} contiene pruebas unitarias, las cuales permiten comprobar que el programa siga funcionando después de un cambio. Se ejecutan con el comando \texttt{python -m unittest}.
 
 \subsection{Fragmentos relevantes}
 \label{sec:codigo-fragmentos}
@@ -64,16 +58,22 @@ Aunque el programa es un solo archivo, su código se divide en cinco módulos, l
 A continuación, se explican las partes más importantes del programa. El código completo está disponible en el siguiente enlace:
 
 \begin{center}
-  \small\url{\repourl/blob/main/src/quantum_crypto_story.py}
+  \small\url{\repourl/tree/main/src}
 \end{center}
 
-% Los rangos de líneas corresponden a src/quantum_crypto_story.py; si el
-% código cambia, hay que actualizarlos.
+% Los rangos de líneas corresponden a los archivos de src/; si el código
+% cambia, hay que actualizarlos.
+\subsubsection*{Programa principal}
+
+El \cref{lst:orquestador} muestra cómo se ejecutan los tres actos. El segundo acto recibe lo que Eve interceptó en el primero (\texttt{traffic}). La clave de sesión solo se usa para verificar que Eve la haya obtenido correctamente.
+
+\codigo[firstline=16,lastline=26,firstnumber=16]{main.py}{Ejecución de los tres actos.}{lst:orquestador}
+
 \subsubsection*{Proteger: cifrado con RSA}
 
-En el \cref{lst:rsa}, Bob genera la clave de sesión y cifra cada uno de sus bytes con la clave pública de Alice. Luego, cifra el mensaje con la clave de sesión. Por último, Alice recupera esa clave con su clave privada \texttt{d} y lee el mensaje.
+En el \cref{lst:rsa}, la función \texttt{encrypt} cifra cada byte de la clave de sesión con la clave pública de Alice y \texttt{decrypt} la recupera con su clave privada. La función \texttt{derive\_private\_key} muestra el punto débil de RSA: quien conozca los factores de $N$ puede calcular la clave privada.
 
-\codigo[firstline=260,lastline=273,firstnumber=260]{quantum_crypto_story.py}{Envío de la clave de sesión y del mensaje.}{lst:rsa}
+\codigo[firstline=23,lastline=40,firstnumber=23]{quantum_crypto/rsa.py}{Generación de claves y cifrado con RSA.}{lst:rsa}
 
 \subsubsection*{Atacar: algoritmo de Shor}
 
@@ -83,21 +83,21 @@ El \cref{lst:periodo} simula la parte cuántica del algoritmo. El registro de qu
     \item \textbf{Superposición.} Se calcula la función de la \cref{eq:periodo} para todos los valores de $x$.
     \item \textbf{Colapso.} Se mide el segundo registro y solo se conservan los valores de $x$ que producen ese resultado. Estos valores están separados por el periodo $r$.
     \item \textbf{Transformada de Fourier cuántica.} Concentra la probabilidad en los valores que dan información sobre $r$.
-    \item \textbf{Medición.} Se obtiene un único valor, \texttt{y}, según la probabilidad de cada amplitud.
+    \item \textbf{Medición.} Se obtiene un único valor, \texttt{value}, según la probabilidad de cada amplitud.
 \end{enumerate}
 
-\codigo[firstline=136,lastline=152,firstnumber=136]{quantum_crypto_story.py}{Simulación de la búsqueda del periodo.}{lst:periodo}
+\codigo[firstline=53,lastline=70,firstnumber=53]{quantum_crypto/shor.py}{Simulación de la búsqueda del periodo.}{lst:periodo}
 
 La otra parte del algoritmo es clásica y se muestra en el \cref{lst:factores}. El periodo $r$ se obtiene del valor medido mediante fracciones continuas. Si $r$ es impar, o si $a^{r/2} \bmod N = N - 1$, se intenta con otro valor de $a$. De lo contrario, los factores se obtienen al calcular $\gcd(a^{r/2} \pm 1, N)$ \citep[p.~115]{hidary2019}.
 
-\codigo[firstline=168,lastline=181,firstnumber=168]{quantum_crypto_story.py}{Obtención de los factores a partir del periodo.}{lst:factores}
+\codigo[firstline=73,lastline=88,firstnumber=73]{quantum_crypto/shor.py}{Obtención de los factores a partir del periodo.}{lst:factores}
 
 \subsubsection*{Defender: protocolo BB84}
 
 En el \cref{lst:foton}, cada fotón guarda un bit y la base en la que se preparó. Si se mide en esa misma base, se obtiene el bit correcto; si se mide en la otra, el resultado es al azar. Después de medirlo, el fotón no se puede volver a usar.
 
-\codigo[firstline=194,lastline=206,firstnumber=194]{quantum_crypto_story.py}{Representación de un fotón y su medición.}{lst:foton}
+\codigo[firstline=25,lastline=37,firstnumber=25]{quantum_crypto/bb84.py}{Representación de un fotón y su medición.}{lst:foton}
 
-El \cref{lst:bb84} muestra cómo se detecta a Eve. Ella mide cada fotón en una base al azar y reenvía uno nuevo con el resultado. Después, Alice y Bob conservan los bits en los que sus bases coinciden y comparan una cuarta parte de ellos. Si la tasa de error (\texttt{qber}) supera el 11\,\%, descartan la clave.
+El \cref{lst:bb84} muestra cómo se detecta a Eve. En \texttt{tapped\_channel}, ella mide cada fotón en una base al azar y reenvía uno nuevo con el resultado. Después, Alice y Bob comparan una cuarta parte de los bits en los que sus bases coinciden. Si la tasa de error supera el 11\,\%, la clave no es segura y la descartan.
 
-\codigo[firstline=217,lastline=239,firstnumber=217]{quantum_crypto_story.py}{Espionaje de Eve y verificación de la clave.}{lst:bb84}
+\codigo[firstline=50,lastline=72,firstnumber=50]{quantum_crypto/bb84.py}{Espionaje de Eve y verificación de la clave.}{lst:bb84}

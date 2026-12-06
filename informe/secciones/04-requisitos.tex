@@ -50,6 +50,9 @@ La única biblioteca que se debe instalar es NumPy. Las demás forman parte de P
     \texttt{enum}      & Incluida en Python & Define las dos bases de los fotones. \\
     \texttt{time}      & Incluida en Python & Mide el tiempo de factorización. \\
     \texttt{argparse}  & Incluida en Python & Lee las opciones del programa. \\
+    \texttt{dataclasses} & Incluida en Python & Define los datos que comparten los módulos. \\
+    \texttt{typing}    & Incluida en Python & Indica los tipos de datos en el código. \\
+    \texttt{unittest}  & Incluida en Python & Ejecuta las pruebas unitarias. \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -72,7 +75,35 @@ source .venv/bin/activate
 python -m pip install numpy
 
 # 4. Ejecutar el programa
-python src/quantum_crypto_story.py
+python src/main.py
 \end{lstlisting}
 
-El programa tiene dos opciones: \texttt{-{}-step}, que hace una pausa después de cada acto, y \texttt{-{}-seed}, que permite repetir los mismos resultados al indicar un número (por ejemplo, \texttt{-{}-seed 42}).
+\subsection{Opciones de ejecución}
+\label{sec:req-opciones}
+
+El programa tiene dos opciones, \texttt{-{}-step} y \texttt{-{}-seed}, las cuales se pueden combinar (\cref{lst:opciones}). Además, la opción \texttt{-{}-help} muestra la ayuda del programa.
+
+\begin{lstlisting}[language=bash,numbers=none,caption={Uso de las opciones.},label={lst:opciones}]
+python src/main.py --step             # pausa después de cada acto
+python src/main.py --seed 42          # resultados repetibles
+python src/main.py --step --seed 42   # ambas opciones
+python src/main.py --help             # ayuda del programa
+\end{lstlisting}
+
+\textbf{Opción \texttt{-{}-step}.} Hace una pausa después de cada acto, hasta que se presione Enter. Su propósito es leer cada acto con calma, presentar el programa o tomar capturas de pantalla. Tiene las siguientes limitaciones:
+
+\begin{itemize}
+    \item Necesita una terminal en la que se pueda presionar Enter.
+    \item La pausa ocurre al final de cada acto, no durante este.
+    \item No cambia los resultados.
+\end{itemize}
+
+\textbf{Opción \texttt{-{}-seed}.} Usa los mismos números aleatorios en cada ejecución, a partir de un número llamado semilla. Su propósito es repetir una ejecución, ya sea para comparar resultados o para encontrar errores. Sin esta opción, cada ejecución es distinta. Tiene las siguientes limitaciones:
+
+\begin{itemize}
+    \item La semilla debe ser un número entero mayor o igual a 0.
+    \item Los tiempos del primer acto, y los años que se estiman a partir de ellos, siempre cambian.
+    \item Los resultados pueden cambiar con otras versiones de Python o NumPy.
+    \item Solo fija los valores aleatorios. El mensaje, las claves RSA y la cantidad de fotones son siempre los mismos.
+    \item Si el algoritmo de Shor falla con una semilla, siempre fallará con ella; se debe usar otra.
+\end{itemize}
