@@ -5,29 +5,47 @@
 \section{El problema}
 \label{sec:problema}
 
-\subsection{Enunciado}
-\label{sec:enunciado}
-\begin{quote}
-\itshape
-\pendiente{Transcribir aquí el enunciado exacto del problema, tal como
-aparece en la actividad, la lectura o la propuesta propia, e indicar la
-fuente con \texttt{\textbackslash citep\{...\}}.}
-\end{quote}
+El problema es una propuesta propia que amplía la Actividad~8 del curso,
+dedicada al algoritmo de Shor. Parte del escenario con que \citet[sec.~8.5]{hidary2019} presenta la criptografía RSA y el
+algoritmo de Shor, y le agrega el protocolo BB84 de distribución cuántica de
+claves, que el mismo libro menciona en su capítulo~7.
 
-\subsection{Marco teórico}
-\label{sec:marco-teorico}
-\pendiente{Conceptos de mecánica cuántica necesarios para entender el
-problema (estados, operadores, notación de Dirac, etc.) y su formulación
-matemática. Usar ecuaciones numeradas, por ejemplo:}
+Bob quiere enviarle a Alice un mensaje confidencial por un canal público. Eve
+puede registrar todo lo que se transmite por ese canal. Bob cifra el mensaje
+con una clave de sesión aleatoria de 128 bits y le envía esa clave a Alice
+cifrada con RSA, usando la clave pública de ella: $N = 391$ y $e = 3$. Alice
+es la única que conoce los factores primos de $N$ y, por lo tanto, la clave
+privada $d$.
 
-% Ejemplo de formato (borrar o reemplazar):
-\begin{equation}
-  \ket{\psi} = \alpha\ket{0} + \beta\ket{1},
-  \qquad |\alpha|^2 + |\beta|^2 = 1.
-  \label{eq:ejemplo-estado}
-\end{equation}
+Mediante una simulación por computadora, resuelva lo siguiente:
 
-\subsection{Alcance}
-\label{sec:alcance}
-\pendiente{Delimitar qué parte del problema resuelve el software y qué
-queda fuera (supuestos, simplificaciones, tamaños de entrada, etc.).}
+\begin{enumerate}[label=\textbf{\arabic*.}]
+  \item \textbf{El cifrado actual.} Muestre que Alice puede recuperar la clave
+    de sesión y leer el mensaje. Luego mida cuánto tarda una computadora
+    clásica en factorizar $N$ probando divisores uno por uno, y cómo crece ese
+    tiempo al aumentar la cantidad de bits de $N$.
+
+  \item \textbf{El ataque cuántico.} Eve conoce únicamente $N$, $e$ y lo que
+    registró del canal. Use el algoritmo de Shor para encontrar el periodo $r$
+    de la función
+    \begin{equation}
+      f(x) = a^x \bmod N, \qquad \gcd(a, N) = 1,
+      \label{eq:periodo}
+    \end{equation}
+    es decir, el menor entero $r > 0$ tal que $a^r \bmod N = 1$. A partir de
+    $r$, obtenga los factores de $N$, reconstruya la clave privada $d$ y
+    descifre el mensaje.
+
+  \item \textbf{La alternativa cuántica.} Alice y Bob ya no usan RSA, sino el
+    protocolo BB84: Alice envía 2000 fotones, cada uno con un bit aleatorio
+    codificado en una de dos bases de polarización, rectilínea ($+$) o diagonal
+    ($\times$), también elegida al azar. Bob mide cada fotón en una base
+    aleatoria, y ambos conservan solo los bits en que sus bases coinciden.
+    Calcule la tasa de error en una muestra de esos bits cuando Eve intercepta,
+    mide y reenvía todos los fotones, y cuando no interviene. Si la tasa supera
+    el 11\,\%, la clave se descarta; si no, úsela para cifrar el mensaje.
+\end{enumerate}
+
+Con estos resultados, responda: \emph{¿por qué la mecánica cuántica amenaza el
+cifrado que se usa hoy y, al mismo tiempo, ofrece una forma de proteger la
+comunicación?}

@@ -16,7 +16,7 @@
 
 \input{portada}
 
-\tableofcontents
+{\setlength{\parskip}{0.2em}\tableofcontents}   % compacto: cabe en una página
 \clearpage
 
 % ---------------------------------------------------------------------
@@ -40,6 +40,9 @@
 % \nocite{*} incluye todas las entradas de referencias.bib aunque no se
 % citen. Quitarlo cuando el texto ya cite las fuentes con \citet / \citep.
 \nocite{*}
+% Título de la bibliografía, incluida también en el índice
+\renewcommand{\bibsection}{\section*{Bibliografía}%
+  \addcontentsline{toc}{section}{Bibliografía}}
 \bibliographystyle{apalike}
 \bibliography{referencias}
 
