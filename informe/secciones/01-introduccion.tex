@@ -11,8 +11,9 @@
 
 El problema seleccionado es una propuesta propia que pretende ampliar lo realizado en la Actividad~8 del curso, dedicada al algoritmo de Shor.
 Se parte del escenario propuesto por \citet[sec.~8.5]{hidary2019}, donde se presentan la criptografía RSA y el algoritmo de Shor, y se le agrega el protocolo BB84 (distribución cuántica de claves).
-Es conocido que RSA es un algoritmo de criptografía que resulta seguro, ya que parte del hecho de multiplicar dos números primos (lo cual es sencillo), pero la factorización del producto en factores primos resulta difícil de calcular.
-Sin embargo, en el contexto de la computación cuántica, el algoritmo de Shor hace que el proceso de factorizar el número resultante sea más rápido, porque convierte la factorización en números primos en el cálculo de un periodo, y esto es algo que una computadora cuántica puede hacer particularmente rápido.
+Es conocido que RSA es un algoritmo de criptografía que resulta seguro, ya que parte del hecho de que multiplicar dos números primos es sencillo, pero la factorización del producto en factores primos resulta difícil de calcular.
+Sin embargo, en el contexto de la computación cuántica, el algoritmo de Shor hace que el proceso de factorizar el número resultante sea más rápido, porque convierte la factorización en el cálculo de un periodo. Esto es algo que una computadora cuántica puede hacer particularmente rápido.
+Por su parte, BB84 es un protocolo propuesto por Bennett y Brassard \citeyearpar{bennett1984}, que permite a dos personas compartir una clave secreta mediante el envío de fotones polarizados. Si alguien intenta espiar la transmisión, es muy probable que altere los fotones y sea detectado.
 
 \subsection{Motivación}
 \label{sec:intro-motivacion}
@@ -21,9 +22,19 @@ Detrás de la selección del problema existen motivaciones personales de parte d
 siempre se ha aludido a que justamente la seguridad informática, tal y como la conocemos, es uno de los puntos que podrían cambiar radicalmente, ya que
 las computadoras cuánticas tendrían la capacidad de romper ``fácilmente'' o ``rápidamente'' los algoritmos de cifrado tradicionales (tales como RSA). Adicionalmente,
 durante una de las clases se estudió cómo, mediante computación cuántica, se podría romper el algoritmo RSA. Debido a que esto no estaba demasiado claro al momento de la clase,
-se decidió programar una pequeña simulación como medio para entender de mejor manera cómo funciona el algoritmo de Shor y cómo este puede romper RSA.
+se decidió programar una simulación como medio para entender de mejor manera cómo funciona el algoritmo de Shor y cómo este puede romper RSA.
 
 \subsection{Tratamiento propuesto}
 \label{sec:intro-tratamiento}
-\pendiente{Resumir cómo se va a abordar: qué hace el software, en qué
-lenguaje, y qué se espera mostrar con él.}
+
+El problema propuesto se aborda mediante una simulación de consola creada en Python, donde se utiliza NumPy para los cálculos cuánticos. Esta simulación se divide en
+tres actos, los cuales cuentan una misma historia: Bob envía un mensaje secreto a Alice, mientras que Eve intenta leerlo. A continuación, se presentan los actos:
+
+\begin{enumerate}
+    \item \textbf{Proteger.} Bob cifra el mensaje con una clave y se la envía a Alice, protegida con RSA. Con esto se pretende mostrar por qué RSA resulta seguro.
+    \item \textbf{Atacar.} Eve intenta leer el mensaje usando el algoritmo de Shor. Con esto se pretende entender cómo este algoritmo puede romper RSA.
+    \item \textbf{Defender.} Alice y Bob cambian RSA por el protocolo BB84. Con esto se pretende mostrar que, si Eve espía, deja errores que la delatan.
+\end{enumerate}
+
+Es pertinente acotar que esta simulación es un modelo didáctico, el cual usa números pequeños. En la realidad, RSA utiliza claves mucho más grandes (por ejemplo, de 2048 bits). Además, la computadora cuántica y los fotones son simulados
+en una computadora clásica, lo cual permite mostrar el funcionamiento del algoritmo de Shor, mas no medir su desempeño.

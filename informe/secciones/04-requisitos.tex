@@ -2,12 +2,16 @@
 %  d. Requisitos
 %  TF: "requisitos para poder ejecutar el software, tanto de plataforma,
 %       como bibliotecas utilizadas".
+%  Mantener sincronizado con README.md.
 % =====================================================================
 \section{Requisitos}
 \label{sec:requisitos}
 
 \subsection{Plataforma}
 \label{sec:req-plataforma}
+
+El programa se ejecuta en la consola. Los requisitos se muestran en la \cref{tab:plataforma}.
+
 \begin{table}[H]
   \centering
   \caption{Requisitos de plataforma.}
@@ -16,44 +20,59 @@
     \toprule
     \textbf{Elemento} & \textbf{Requisito} \\
     \midrule
-    Sistema operativo   & [Windows / macOS / Linux] \\
-    Lenguaje            & [Lenguaje y versión mínima] \\
-    Gestor de paquetes  & [pip, npm, etc.] \\
-    Navegador (si aplica) & [Navegador y versión] \\
-    Hardware            & [Requisitos mínimos, si aplica] \\
+    Sistema operativo  & Linux o macOS \\
+    Lenguaje           & Python 3.8 o superior \\
+    Gestor de paquetes & pip (incluido con Python) \\
+    Git                & Opcional, para descargar el proyecto \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
 \subsection{Bibliotecas utilizadas}
 \label{sec:req-bibliotecas}
+
+La única biblioteca que se debe instalar es NumPy. Las demás forman parte de Python, por lo que no requieren instalación (\cref{tab:bibliotecas}).
+
 \begin{table}[H]
   \centering
   \caption{Bibliotecas y dependencias.}
   \label{tab:bibliotecas}
-  \begin{tabularx}{0.85\linewidth}{llX}
+  \begin{tabularx}{0.95\linewidth}{l>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}X}
     \toprule
     \textbf{Biblioteca} & \textbf{Versión} & \textbf{Uso en el proyecto} \\
     \midrule
-    {[nombre]} & {[x.y.z]} & [para qué se usa] \\
-    {[nombre]} & {[x.y.z]} & [para qué se usa] \\
+    \texttt{numpy}     & Probada con 2.2.6 & Simula los qubits del algoritmo de Shor y la transformada de Fourier cuántica. \\
+    \addlinespace
+    \texttt{random}    & Incluida en Python & Genera los números aleatorios de RSA y BB84. \\
+    \texttt{math}      & Incluida en Python & Calcula logaritmos y el máximo común divisor. \\
+    \texttt{fractions} & Incluida en Python & Obtiene el periodo mediante fracciones continuas. \\
+    \texttt{hashlib}   & Incluida en Python & Cifra y descifra el mensaje con SHA-256. \\
+    \texttt{enum}      & Incluida en Python & Define las dos bases de los fotones. \\
+    \texttt{time}      & Incluida en Python & Mide el tiempo de factorización. \\
+    \texttt{argparse}  & Incluida en Python & Lee las opciones del programa. \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
 \subsection{Obtención e instalación}
 \label{sec:req-instalacion}
-El código fuente está disponible en \url{\repourl}. Las instrucciones
-mínimas de instalación se encuentran en el archivo \texttt{README.txt}
-del repositorio; a continuación se resumen.
 
-\pendiente{Resumir los pasos (clonar, instalar dependencias, ejecutar) y,
-si hay despliegue, indicar la dirección: \url{\demourl}.}
+El código fuente está disponible en \url{\repourl}. Las instrucciones detalladas se encuentran en el archivo \texttt{README.md} del repositorio. El \cref{lst:instalacion} resume los pasos.
 
-% Ejemplo de formato (ajustar al proyecto):
 \begin{lstlisting}[language=bash,numbers=none,caption={Instalación y ejecución.},label={lst:instalacion}]
-git clone https://github.com/USUARIO/REPOSITORIO.git
-cd REPOSITORIO
-# instalar dependencias
-# ejecutar el programa
+# 1. Descargar el proyecto
+git clone https://github.com/EdwinJosue16/tf-pf3129.git
+cd tf-pf3129
+
+# 2. Crear y activar un entorno virtual
+python3 -m venv .venv
+source .venv/bin/activate
+
+# 3. Instalar NumPy
+python -m pip install numpy
+
+# 4. Ejecutar el programa
+python src/quantum_crypto_story.py
 \end{lstlisting}
+
+El programa tiene dos opciones: \texttt{-{}-step}, que hace una pausa después de cada acto, y \texttt{-{}-seed}, que permite repetir los mismos resultados al indicar un número (por ejemplo, \texttt{-{}-seed 42}).

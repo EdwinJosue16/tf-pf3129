@@ -7,8 +7,8 @@
 
 Bob quiere enviarle a Alice un mensaje confidencial por un canal público. Eve
 puede registrar todo lo que se transmite por ese canal. Bob cifra el mensaje
-con una clave de sesión aleatoria de 128 bits y le envía esa clave a Alice
-cifrada con RSA, usando la clave pública de ella: $N = 391$ y $e = 3$. Alice
+con una clave de sesión aleatoria de 128 bits y le envía a Alice esa clave
+cifrada con RSA, usando la clave pública de ella ($N = 391$ y $e = 3$). Alice
 es la única que conoce los factores primos de $N$ y, por lo tanto, la clave
 privada $d$.
 
@@ -16,8 +16,8 @@ Mediante una simulación por computadora, resuelva lo siguiente:
 
 \begin{enumerate}[label=\textbf{\arabic*.}]
   \item \textbf{El cifrado actual.} Muestre que Alice puede recuperar la clave
-    de sesión y leer el mensaje. Luego mida cuánto tarda una computadora
-    clásica en factorizar $N$ probando divisores uno por uno, y cómo crece ese
+    de sesión y leer el mensaje. Luego, mida cuánto tarda una computadora
+    clásica en factorizar $N$, probando divisores uno por uno, y cómo crece ese
     tiempo al aumentar la cantidad de bits de $N$.
 
   \item \textbf{El ataque cuántico.} Eve conoce únicamente $N$, $e$ y lo que
@@ -32,13 +32,13 @@ Mediante una simulación por computadora, resuelva lo siguiente:
     descifre el mensaje.
 
   \item \textbf{La alternativa cuántica.} Alice y Bob ya no usan RSA, sino el
-    protocolo BB84: Alice envía 2000 fotones, cada uno con un bit aleatorio
-    codificado en una de dos bases de polarización, rectilínea ($+$) o diagonal
+    protocolo BB84. Alice envía 2000 fotones, cada uno con un bit aleatorio
+    codificado en una de dos bases de polarización: rectilínea ($+$) o diagonal
     ($\times$), también elegida al azar. Bob mide cada fotón en una base
     aleatoria, y ambos conservan solo los bits en que sus bases coinciden.
     Calcule la tasa de error en una muestra de esos bits cuando Eve intercepta,
     mide y reenvía todos los fotones, y cuando no interviene. Si la tasa supera
-    el 11\,\%, la clave se descarta; si no, úsela para cifrar el mensaje.
+    el 11\,\%, descarte la clave; si no, úsela para cifrar el mensaje.
 \end{enumerate}
 
 Con estos resultados, responda: \emph{¿por qué la mecánica cuántica amenaza el
