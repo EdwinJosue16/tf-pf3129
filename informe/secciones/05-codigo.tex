@@ -63,19 +63,25 @@ A continuación, se explican las partes más importantes del programa. El códig
 % cambia, hay que actualizarlos.
 \subsubsection*{Programa principal}
 
-El \cref{lst:orquestador} muestra cómo se ejecutan los tres actos. El segundo acto recibe lo que Eve interceptó en el primero (\texttt{traffic}). La clave de sesión solo se usa para verificar que Eve la haya obtenido correctamente.
+El \cref{lst:orquestador} muestra la manera en la cual se ejecutan los tres escenarios (actos) propuestos. En el llamado de la
+función \texttt{attack.run}, se recibe lo que hipotéticamente Eve intercepta del primer acto. La clave es solamente para comparar al final
+y verificar que los resultados son correctos.
 
 \codigo[firstline=16,lastline=26,firstnumber=16]{main.py}{Ejecución de los tres actos.}{lst:orquestador}
 
 \subsubsection*{Proteger: cifrado con RSA}
 
-En el \cref{lst:rsa}, la función \texttt{encrypt} cifra cada byte de la clave de sesión con la clave pública de Alice y \texttt{decrypt} la recupera con su clave privada. La función \texttt{derive\_private\_key} muestra el punto débil de RSA: quien conozca los factores de $N$ puede calcular la clave privada.
+En el \cref{lst:rsa}, lo que hace la función \texttt{encrypt} es cifrar la clave de sesión utilizando la clave pública de Alice, mientras que
+\texttt{decrypt} la recupera utilizando la clave privada. Por otra parte, la función \texttt{derive\_private\_key}
+muestra la generación de la clave privada y cómo esta se puede conocer si se descubren cuáles son los factores primos de $N$.
 
 \codigo[firstline=23,lastline=40,firstnumber=23]{quantum_crypto/rsa.py}{Generación de claves y cifrado con RSA.}{lst:rsa}
 
 \subsubsection*{Atacar: algoritmo de Shor}
 
-El \cref{lst:periodo} simula la parte cuántica del algoritmo. El registro de qubits se representa como un vector de amplitudes: para $N = 391$ se usan 18 qubits, es decir, $2^{18} = 262\,144$ amplitudes. El proceso tiene cuatro pasos:
+El \cref{lst:periodo} es el encargado de simular la parte cuántica del algoritmo de Shor.
+El registro de qubits es representado como un vector de amplitudes: si tomamos $N = 391$, se usan 18 qubits ($2^{18} = 262\,144$ amplitudes).
+A continuación, se detallan las cuatro partes del proceso:
 
 \begin{enumerate}
     \item \textbf{Superposición.} Se calcula la función de la \cref{eq:periodo} para todos los valores de $x$.
@@ -86,16 +92,21 @@ El \cref{lst:periodo} simula la parte cuántica del algoritmo. El registro de qu
 
 \codigo[firstline=53,lastline=70,firstnumber=53]{quantum_crypto/shor.py}{Simulación de la búsqueda del periodo.}{lst:periodo}
 
-La otra parte del algoritmo es clásica y se muestra en el \cref{lst:factores}. El periodo $r$ se obtiene del valor medido mediante fracciones continuas. Si $r$ es impar, o si $a^{r/2} \bmod N = N - 1$, se intenta con otro valor de $a$. De lo contrario, los factores se obtienen al calcular $\gcd(a^{r/2} \pm 1, N)$ \citep[p.~115]{hidary2019}.
+Además, se tiene la parte clásica del algoritmo, la cual se muestra en el \cref{lst:factores}.
+En este caso, el periodo $r$ se obtiene del valor medido mediante fracciones continuas. Si $r$ es impar, o si $a^{r/2} \bmod N = N - 1$, se intenta con otro valor de $a$. De lo contrario, los factores se obtienen al calcular $\gcd(a^{r/2} \pm 1, N)$ \citep[p.~115]{hidary2019}.
 
 \codigo[firstline=73,lastline=88,firstnumber=73]{quantum_crypto/shor.py}{Obtención de los factores a partir del periodo.}{lst:factores}
 
 \subsubsection*{Defender: protocolo BB84}
 
-En el \cref{lst:foton}, cada fotón guarda un bit y la base en la que se preparó. Si se mide en esa misma base, se obtiene el bit correcto; si se mide en la otra, el resultado es al azar. Después de medirlo, el fotón no se puede volver a usar.
+En el \cref{lst:foton}, se presenta cómo se modela el fotón, donde cada uno guarda un bit y la base en la que se preparó.
+Si se mide en esa misma base, se obtiene el bit correcto. Si se utiliza la otra base, el resultado es al azar.
+Después de medirlo, el fotón no se puede volver a usar, por lo que se marca con el atributo \texttt{\_absorbed}.
 
 \codigo[firstline=25,lastline=37,firstnumber=25]{quantum_crypto/bb84.py}{Representación de un fotón y su medición.}{lst:foton}
 
-El \cref{lst:bb84} muestra cómo se detecta a Eve. En \texttt{tapped\_channel}, ella mide cada fotón en una base al azar y reenvía uno nuevo con el resultado. Después, Alice y Bob comparan una cuarta parte de los bits en los que sus bases coinciden. Si la tasa de error supera el 11\,\%, la clave no es segura y la descartan.
+El \cref{lst:bb84} representa la manera en la que se detecta la intrusión de Eve. En \texttt{tapped\_channel}, Eve mide cada fotón en una base
+aleatoria y luego reenvía uno nuevo con el resultado. Después, cuando Alice y Bob comparan los bits donde sus bases coinciden, el resultado es que una
+parte de estos es distinta. Además, se hace la comparación de la tasa de error con el umbral definido (11\,\%) para determinar si se descarta la clave.
 
 \codigo[firstline=50,lastline=72,firstnumber=50]{quantum_crypto/bb84.py}{Espionaje de Eve y verificación de la clave.}{lst:bb84}
