@@ -1,3 +1,5 @@
+# Código generado de manera asistida con inteligencia artificial (Claude, de Anthropic).
+
 import unittest
 
 from quantum_crypto import rsa

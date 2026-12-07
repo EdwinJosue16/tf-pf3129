@@ -1,3 +1,5 @@
+# Código generado de manera asistida con inteligencia artificial (Claude, de Anthropic).
+
 """Act 2: how a quantum computer breaks RSA."""
 
 from __future__ import annotations

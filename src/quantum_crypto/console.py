@@ -1,3 +1,5 @@
+# Código generado de manera asistida con inteligencia artificial (Claude, de Anthropic).
+
 """Text output, kept apart from the simulation logic."""
 
 from __future__ import annotations

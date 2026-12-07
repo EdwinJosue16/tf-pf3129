@@ -1,3 +1,5 @@
+# Código generado de manera asistida con inteligencia artificial (Claude, de Anthropic).
+
 """Symmetric encryption with a shared session key."""
 
 from __future__ import annotations

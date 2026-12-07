@@ -1,3 +1,5 @@
+# Código generado de manera asistida con inteligencia artificial (Claude, de Anthropic).
+
 import unittest
 
 from quantum_crypto.symmetric import bits_to_bytes, keystream_encrypt

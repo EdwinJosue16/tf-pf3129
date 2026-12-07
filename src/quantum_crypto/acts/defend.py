@@ -1,3 +1,5 @@
+# Código generado de manera asistida con inteligencia artificial (Claude, de Anthropic).
+
 """Act 3: how quantum mechanics protects the key."""
 
 from __future__ import annotations

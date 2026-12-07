@@ -1,3 +1,5 @@
+# Código generado de manera asistida con inteligencia artificial (Claude, de Anthropic).
+
 """Command-line options and their help."""
 
 from __future__ import annotations

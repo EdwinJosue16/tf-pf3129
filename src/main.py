@@ -1,3 +1,5 @@
+# Código generado de manera asistida con inteligencia artificial (Claude, de Anthropic).
+
 """Entry point: runs the three acts in order."""
 
 from __future__ import annotations

@@ -1,3 +1,5 @@
+# Código generado de manera asistida con inteligencia artificial (Claude, de Anthropic).
+
 """Act 1: how encryption works today."""
 
 from __future__ import annotations

@@ -1,3 +1,5 @@
+# Código generado de manera asistida con inteligencia artificial (Claude, de Anthropic).
+
 """Shor's algorithm on a simulated quantum register."""
 
 from __future__ import annotations

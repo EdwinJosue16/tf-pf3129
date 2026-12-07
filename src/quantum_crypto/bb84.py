@@ -1,3 +1,5 @@
+# Código generado de manera asistida con inteligencia artificial (Claude, de Anthropic).
+
 """BB84 quantum key distribution.
 
 Error correction and privacy amplification are left out, and the classical

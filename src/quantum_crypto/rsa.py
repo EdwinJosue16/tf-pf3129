@@ -1,3 +1,5 @@
+# Código generado de manera asistida con inteligencia artificial (Claude, de Anthropic).
+
 """Toy RSA: each byte is encrypted separately, so it is not secure."""
 
 from __future__ import annotations

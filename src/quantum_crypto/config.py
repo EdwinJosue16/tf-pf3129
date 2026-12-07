@@ -1,3 +1,5 @@
+# Código generado de manera asistida con inteligencia artificial (Claude, de Anthropic).
+
 """Parameters of the simulation."""
 
 MESSAGE = "Meet at the hackathon, 9am"
