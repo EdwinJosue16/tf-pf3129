@@ -4,5 +4,18 @@
 \section{Conclusiones}
 \label{sec:conclusiones}
 
-\pendiente{Resumir lo logrado, lo aprendido sobre el problema desde la
-perspectiva computacional y posibles extensiones del software.}
+Por medio de los resultados obtenidos en la simulación, se puede dar respuesta a la pregunta formulada
+en el planteamiento del problema. Se puede comprobar que, efectivamente, la mecánica cuántica constituye una
+amenaza para el cifrado RSA, ya que el algoritmo de Shor, mediante el abordaje cuántico, resuelve el problema
+de factorización. Sin embargo, al mismo tiempo, la mecánica cuántica provee una alternativa para proteger
+la comunicación, mediante el protocolo BB84. En este caso, no hay una dependencia de un cálculo difícil de realizar, sino
+del hecho de que medir un fotón lo puede alterar.
+
+Además, como parte del objetivo y la motivación de este trabajo, se logra realizar satisfactoriamente una implementación
+que simula el algoritmo de Shor y el protocolo BB84, la cual permite comprender cómo el abordaje cuántico
+es un medio para romper el cifrado tradicional RSA y cuál es el método utilizado para lograrlo. Es pertinente acotar que la simulación
+comprueba cómo el algoritmo de Shor rompe RSA, mas no qué tan rápido lo hace. Su rapidez se conoce por la teoría, ya que aquí
+se simula en una computadora clásica.
+
+Finalmente, como mejora futura, se podría agregar ruido a los fotones, de manera que la simulación se acerque más a un escenario
+real, o probar con valores de $N$ más grandes.

@@ -1,52 +1,110 @@
 % =====================================================================
 %  f. Prueba de ejecución
 %  TF: "al menos 4 capturas de pantalla del software corriendo".
-%  Guardar las imágenes en figuras/capturas/ con los nombres indicados
-%  (o cambiar los nombres aquí). Mientras no existan, se muestra un marcador.
+%  Las imágenes se guardan en figuras/capturas/. Mientras no existan, se
+%  muestra un marcador.
 % =====================================================================
 \section{Prueba de ejecución}
 \label{sec:pruebas}
 
-\pendiente{Describir el entorno en que se ejecutaron las pruebas
-(sistema operativo, versión del lenguaje) y qué demuestra cada caso.}
+Las pruebas se realizaron en una computadora con macOS~15.7, Python~3.10.6 y NumPy~2.2.6. Se utilizaron dos semillas (42 y 86), de modo que los resultados se puedan repetir, y la opción \texttt{-{}-step}, para tomar una captura de cada acto. Los casos se muestran en la \cref{tab:casos}.
 
 \begin{table}[H]
   \centering
   \caption{Casos de prueba.}
   \label{tab:casos}
-  \begin{tabularx}{0.9\linewidth}{clX}
+  \begin{tabularx}{0.95\linewidth}{c>{\raggedright\arraybackslash}p{4.2cm}c>{\raggedright\arraybackslash}X}
     \toprule
-    \textbf{N.\textsuperscript{o}} & \textbf{Caso} & \textbf{Resultado esperado} \\
+    \textbf{N.\textsuperscript{o}} & \textbf{Caso} & \textbf{Semilla} & \textbf{Resultado esperado} \\
     \midrule
-    1 & [caso] & [resultado] \\
-    2 & [caso] & [resultado] \\
-    3 & [caso] & [resultado] \\
-    4 & [caso] & [resultado] \\
+    1 & Proteger & 42 & Alice lee el mensaje, y el tiempo de factorización aumenta con los bits de $N$. \\
+    \addlinespace
+    2 & Atacar & 42 & Eve factoriza $N$ y lee el mensaje. \\
+    \addlinespace
+    3 & Defender & 42 & La clave se descarta cuando Eve espía y se usa cuando no interviene. \\
+    \addlinespace
+    4 & Atacar con varios intentos & 86 & Si un intento falla, el programa prueba con otro valor de $a$ hasta factorizar $N$. \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-\subsection{Caso 1: [nombre]}
+\subsection{Caso 1: Proteger}
 \label{sec:caso1}
-\pendiente{Descripción del caso y lectura de la captura.}
-\captura{captura-01.png}{[Descripción de la captura 1].}{fig:captura1}
 
-\subsection{Caso 2: [nombre]}
+En la \cref{fig:captura1}, se muestra el acto donde se cifra una comunicación usando RSA. Como se explicó previamente, Alice publica su clave ($N = 391$ y $e = 3$), mientras que Bob le envía la clave de sesión cifrada
+y ella logra recuperarla.
+Se presenta cómo factorizar números cada vez más grandes tiene incidencia en los tiempos de ejecución: con 24 bits, tarda casi una diezmilésima de segundo,
+mientras que, con 44 bits, tarda cerca de una décima. Con esto, el programa puede estimar que una clave de 2048 bits tardaría alrededor de $10^{293}$ años.
+
+\captura{captura-01.png}{Caso 1: cifrado con RSA y tiempos de factorización.}{fig:captura1}
+
+\subsection{Caso 2: Atacar}
 \label{sec:caso2}
-\pendiente{Descripción del caso y lectura de la captura.}
-\captura{captura-02.png}{[Descripción de la captura 2].}{fig:captura2}
 
-\subsection{Caso 3: [nombre]}
+En la \cref{fig:captura2}, se presenta cómo Eve utiliza el algoritmo de Shor con $a = 36$. Se obtiene el periodo $r = 88$ y, con este,
+los factores primos de $N$ (23 y 17). Posteriormente, Eve calcula $d = 235$, que es la misma clave privada de Alice (caso 1).
+
+\captura{captura-02.png}{Caso 2: ataque a RSA con el algoritmo de Shor.}{fig:captura2}
+
+\subsection{Caso 3: Defender}
 \label{sec:caso3}
-\pendiente{Descripción del caso y lectura de la captura.}
-\captura{captura-03.png}{[Descripción de la captura 3].}{fig:captura3}
 
-\subsection{Caso 4: [nombre]}
+La \cref{fig:captura3} presenta los dos intentos de compartir una clave usando BB84. En el primer intento, Eve intercepta todos
+los fotones. Al comparar 250 bits de Alice y Bob, hay 65 que son distintos, lo cual se traduce en una tasa de error de 26\,\%.
+Como es mayor al 11\,\%, la clave se descarta. En el otro intento, Eve no interviene y, como resultado, los 243 bits comparados son iguales, por lo que se obtiene una tasa de error de 0\,\%.
+En consecuencia, Alice y Bob pueden usar 128 de los 730 bits restantes como clave de cifrado.
+
+\captura{captura-03.png}{Caso 3: protocolo BB84 con Eve y sin ella.}{fig:captura3}
+
+\subsection{Caso 4: Atacar con varios intentos}
 \label{sec:caso4}
-\pendiente{Descripción del caso y lectura de la captura.}
-\captura{captura-04.png}{[Descripción de la captura 4].}{fig:captura4}
+
+El algoritmo de Shor puede requerir más de un intento para poder calcular los factores primos de $N$ y romper el cifrado. En la \cref{fig:captura4},
+se muestra que el primer intento falla, ya que el periodo obtenido ($r = 22$) no sirve para calcular los factores. El segundo y el tercero también fallan, porque no se logra obtener el periodo a partir de la medición.
+Finalmente, en el cuarto intento, utilizando $a = 309$, se calcula $r = 176$ y Eve logra leer el mensaje.
+
+\captura{captura-04.png}{Caso 4: algoritmo de Shor con cuatro intentos.}{fig:captura4}
 
 \subsection{Discusión de resultados}
 \label{sec:discusion}
-\pendiente{Comparar lo obtenido con lo esperado por la teoría
-(\cref{sec:problema}) y comentar limitaciones observadas.}
+
+En la \cref{tab:cien}, se presenta un resumen de 100 ejecuciones de la simulación.
+Se realiza esta cantidad debido a que, tal y como se describió en los casos
+de prueba, el algoritmo de Shor puede llegar a requerir más de un intento para poder romper el cifrado RSA.
+Se logra observar que los casos de prueba planteados conducen a los resultados esperados.
+
+\begin{table}[H]
+  \centering
+  \caption{Resultados de 100 ejecuciones.}
+  \label{tab:cien}
+  \begin{tabular}{lr}
+    \toprule
+    \textbf{Resultado} & \textbf{Valor} \\
+    \midrule
+    Ejecuciones en las que Eve rompe RSA & 100 \\
+    \quad en el primer intento & 73 \\
+    \quad en el segundo intento & 22 \\
+    \quad en el tercer intento & 4 \\
+    \quad en el cuarto intento & 1 \\
+    \midrule
+    Tasa de error promedio de BB84 con Eve & 25,0\,\% \\
+    \quad tasa más baja & 16,8\,\% \\
+    \quad tasa más alta & 31,8\,\% \\
+    Tasa de error de BB84 sin Eve & 0\,\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+De estos resultados, se puede concluir que, efectivamente, el algoritmo de Shor logra romper las 100 veces el cifrado RSA. De
+este total, 73 veces se logra concretar en el primer intento; en las restantes, nunca se ejecutaron más de 4 intentos. La conclusión
+principal es que el algoritmo de Shor puede fallar en el intento de romper RSA, pero esto se resuelve con repeticiones.
+
+Por otra parte, la teoría predice un error de 25\,\%. Esto se debe a que Eve selecciona mal la base de medición, en promedio,
+la mitad de las veces. Cuando esto pasa, Bob obtiene un bit incorrecto la mitad de las veces, lo que causa que el
+valor promedio de error obtenido calce justamente con el valor teórico. Se debe notar que, además, Eve siempre fue detectada,
+debido a que hasta la tasa de error más baja (16,8\,\%) cae por encima del umbral de 11\,\% que se definió para descartar la clave.
+
+Finalmente, se debe considerar que el tiempo observado en el caso 1 parte del supuesto de calcular los divisores
+de $N$ de uno en uno; en la actualidad, existen métodos clásicos que son más eficientes. Además,
+los fotones simulados no tienen ningún tipo de ruido; de ahí que el error calculado, cuando no hay intervención de Eve, sea de 0\,\%.
+En un escenario real, posiblemente habría algunos errores.

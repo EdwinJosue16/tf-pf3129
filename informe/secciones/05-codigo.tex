@@ -23,7 +23,7 @@ tf-pf3129/
 \subsection{Descripción de los módulos}
 \label{sec:codigo-modulos}
 
-El programa se divide en módulos, de manera que cada uno tiene una única responsabilidad (\cref{tab:modulos}). El programa principal, \texttt{main.py}, es el punto de entrada y se encarga de ejecutar los actos en orden.
+El programa se divide en módulos, detallados en la \cref{tab:modulos}. El programa principal, \texttt{main.py}, es el punto de entrada y se encarga de ejecutar los actos en orden.
 
 \begin{table}[H]
   \centering
@@ -32,7 +32,7 @@ El programa se divide en módulos, de manera que cada uno tiene una única respo
   \small
   \begin{tabularx}{\linewidth}{l>{\raggedright\arraybackslash}X}
     \toprule
-    \textbf{Módulo} & \textbf{Responsabilidad} \\
+    \textbf{Módulo} & \textbf{Descripción} \\
     \midrule
     \texttt{main.py} & Inicia el programa y ejecuta los tres actos. \\
     \texttt{cli.py} & Lee las opciones del programa y muestra la ayuda. \\
@@ -49,8 +49,6 @@ El programa se divide en módulos, de manera que cada uno tiene una única respo
     \bottomrule
   \end{tabularx}
 \end{table}
-
-Además, la carpeta \texttt{tests} contiene pruebas unitarias, las cuales permiten comprobar que el programa siga funcionando después de un cambio. Se ejecutan con el comando \texttt{python -m unittest}.
 
 \subsection{Fragmentos relevantes}
 \label{sec:codigo-fragmentos}
